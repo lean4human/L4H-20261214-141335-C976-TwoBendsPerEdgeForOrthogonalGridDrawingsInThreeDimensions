@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "零顶点图和单点图无需构造边的路线。",
+      "clause": "simple",
+      "conclusion": "任意满足约束的有限图都需要有一套统一的顶点布局。",
+      "definitions": "邻接关系是有限标签上的谓词，反身边被排除。",
+      "dependencies": "任意有限图的顶点可以经等价重标为连续自然数。",
+      "hypotheses": "邻接对称，因而同一条边的两个方向代表同一对象。",
+      "nonvacuity": "有两点一边的图属于定义域，并触发边的要求。",
+      "quantifiers": "每个非负整数顶点数和每个邻接关系都纳入量词。",
+      "scope_and_credit": "范围等同于 TOPP 第四十六题的有限无向简单图。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "没有邻点时可任取编号函数。六个邻点可各占一格。",
+      "clause": "degree",
+      "conclusion": "所有度数不超过六的输入都会触发绘制要求。",
+      "definitions": "仅相邻顶点需要有不同编号，这等价于邻点数至多六。",
+      "dependencies": "有限邻点集合的基数和向六元集合的单射互相等价。",
+      "hypotheses": "假定邻接已对称且无自环，未邻接的点可以共用编号。",
+      "nonvacuity": "七叶星的中心不可能有七个互异的六格编号。",
+      "quantifiers": "对每个顶点各选择一套六格编号，彼此不必协调。",
+      "scope_and_credit": "上限六与冻结条目一致，伍德的度五结果只覆盖子范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "原点和沿轴正负方向的最近网格点都在定义域。",
+      "clause": "lattice",
+      "conclusion": "得到共同的立方格嵌入，坐标大小可以任意。",
+      "definitions": "三元坐标用从三元素有限集合到整数的函数表述。",
+      "dependencies": "利用有限三轴索引和整数坐标，无额外几何前提。",
+      "hypotheses": "三条轴被同等对待，坐标可以是负数或者零。",
+      "nonvacuity": "例如一条单位边可以从原点去一个不同的格点。",
+      "quantifiers": "每个顶点和路线取点都有三条整数坐标。",
+      "scope_and_credit": "坐标域来自 TOPP 定义的立方格点绘制。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两个孤立顶点可放在不同格点，空顶点集自动满足。",
+      "clause": "distinct",
+      "conclusion": "每个顶点的几何位置只对应它本身。",
+      "definitions": "位置函数的单射通过从位置相等推出标签相等表达。",
+      "dependencies": "仅使用整数三元组相等以及有限标签相等。",
+      "hypotheses": "全图共用一个位置函数，孤立点也受单射约束。",
+      "nonvacuity": "赋予任意多个点相同坐标会在两个以上顶点时失败。",
+      "quantifiers": "对全部有标号的顶点对检查两者的位置是否相等。",
+      "scope_and_credit": "这一限制直接对应条目的 unique point 原句。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "正轴和负轴的单位步都可用，斜向格点不是合法一步。",
+      "clause": "step",
+      "conclusion": "既排除原地不动，也排除同时改变两条轴的斜步。",
+      "definitions": "这条轴坐标相差一个单位，另外两轴保持原值。",
+      "dependencies": "依赖单位整数差，保证长格线段可用单位步逐段表示。",
+      "hypotheses": "坐标是整数，两个变化方向都允许。",
+      "nonvacuity": "原点到任一坐标单位向量的步满足每项要求。",
+      "quantifiers": "对于两个连续路线位置，存在一条发生改变的轴。",
+      "scope_and_credit": "格路径的单位步表示忠实于冻结条目的直交走向。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一个单位步的路线只有首末两点，也满足简单性。",
+      "clause": "route",
+      "conclusion": "中间路线逐步合法且不重复格点，故不会自相交。",
+      "definitions": "从较小标签到较大标签是同一无向边的一次表示。",
+      "dependencies": "把有限正交折线细分为单位步，逆向可合并直走段。",
+      "hypotheses": "长度为正，首末位置是已指定放置的两个不同顶点。",
+      "nonvacuity": "原点到轴上相邻点的路线表明确有非空可行输入。",
+      "quantifiers": "给每条边的一个方向确定有限长度和相应路线。",
+      "scope_and_credit": "包含源问题的全部边，方向选择不改变折弯数量。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "如果条目允许路径经过孤立点，可将孤立点搬到图外新格点。",
+      "clause": "vertex",
+      "conclusion": "未关联的顶点不能落在这些边的线上。",
+      "definitions": "等于顶点坐标时，那个顶点必须是该边的一个端点。",
+      "dependencies": "非孤立顶点若落在别的边上，其关联路线必会造成非法交会。",
+      "hypotheses": "路径内部不能再回到端点，因为所有路径格点互异。",
+      "nonvacuity": "两点一边的最小布局只遇到两端点，展示限制可满足。",
+      "quantifiers": "每个已绘边的每个有效格点都与全部顶点位置比较。",
+      "scope_and_credit": "端点邻接条件及孤立点移动与原条目的存在问题等价。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "相同的单位格段两端都重合，至少一个重合点不能是共同端点。",
+      "clause": "intersection",
+      "conclusion": "共顶点可以接触，两条边共用一个额外格点则违规。",
+      "definitions": "两条路线在相同格点接触时，需有两边共用的端点。",
+      "dependencies": "平行单位格段若有内部重叠便完全重合，故检查格点已足够。",
+      "hypotheses": "采用单位格段，整数端点使不同轴段不可能只在格点之间横穿。",
+      "nonvacuity": "两条共顶点的单位段可沿不同坐标方向紧邻放置。",
+      "quantifiers": "比较任意两条不同边及其所有有效路线索引。",
+      "scope_and_credit": "原条目允许共同端点，普通二维穿越约定不适用于这里。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "沿同一条轴连续行走时，前一步变化的轴会再次改变坐标。",
+      "clause": "turn",
+      "conclusion": "同轴顺走不计弯，跨轴走恰计一次弯。",
+      "definitions": "第一步改变的轴在下一步保持不变，恰等于轴发生切换。",
+      "dependencies": "每步唯一变化轴来自步长与其它坐标保持不变的定义。",
+      "hypotheses": "两步均满足单位步，立即反向会回到较早顶点而被排除。",
+      "nonvacuity": "原点到两个不同轴向依次走的合法两步恰转一次。",
+      "quantifiers": "在检查转弯的有效索引上读取三个连续的路线顶点。",
+      "scope_and_credit": "以轴转换数解释条目中的转弯而没有加入角度或长度限额。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "长度一到三的路线最多有两个候选位置，严格符合源范围。",
+      "clause": "bends",
+      "conclusion": "禁止三个不同转弯点，等价于所有边各有至多两个转弯。",
+      "definitions": "条件在第三处之后还要有两个端点索引，避免读取路线范围外。",
+      "dependencies": "在有限索引区间按顺序排列任意三处转弯，反向同样成立。",
+      "hypotheses": "路线的正长度和前面的合法单位步条件继续适用。",
+      "nonvacuity": "设四步轮流走两条轴的正方向会恰有三个转弯并被拒绝。",
+      "quantifiers": "每条边都检查任意三个依次递增的有效转弯位置。",
+      "scope_and_credit": "这是每条边的最坏情况界。条目中引用的平均界不回答此问。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0511faeda3b8f53c3e8f21f97dd013a7f6bd8b5bf2e684670232425f8c9e3278",
+  "repository": "lean4human/L4H-20261214-141335-C976-TwoBendsPerEdgeForOrthogonalGridDrawingsInThreeDimensions",
+  "reviewer_operation": "site-review-j5c-3Ms3LnhUizH9CopjA2LS1L2iq_WpXxPo7twv_Qw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定条目明确量化所有最大度至多六的有限简单图。邻接输入、三维注入位置、每条边的唯一表示、单位长度行走、转角和所有路线的交集约束在同一闭合 Lean 命题中保留。有限格段相交可以在格点上检测，允许的共同端点也明确约束到两条边。正文所述二维交叉约定不转用到三维命题。两种语言的陈述均表达度至多六。",
+  "source_digest": "05f55626f164ffeb605209e135effbecc333251f5d8b6447f7152ed41a4ab274",
+  "target_id": "proposition"
+}
