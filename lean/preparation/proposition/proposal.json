@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "every simple graph",
+      "id": "simple",
+      "lean_fragment": "∀ (n : ℕ) (adj : Fin n → Fin n → Prop),\n    (∀ u, ¬ adj u u) →\n    (∀ u v, adj u v → adj v u) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "maximum vertex degree $\\Delta \\leq 6$",
+      "id": "degree",
+      "lean_fragment": "(∀ u, ∃ slot : Fin n → Fin 6,\n      ∀ v w, adj u v → adj u w → slot v = slot w → v = w) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "point of the 3D cubic lattice",
+      "id": "lattice",
+      "lean_fragment": "def toppGridPoint := Fin 3 → ℤ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "maps each vertex to a unique\npoint",
+      "id": "distinct",
+      "lean_fragment": "(∀ u v, pos u = pos v → u = v) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a lattice path",
+      "id": "step",
+      "lean_fragment": "def toppStep (p q : toppGridPoint) : Prop :=\n  ∃ a : Fin 3, (p a + 1 = q a ∨ q a + 1 = p a) ∧\n    ∀ b : Fin 3, b ≠ a → p b = q b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a lattice path between\nthe endpoints",
+      "id": "route",
+      "lean_fragment": "def toppRoute (p : ℕ → toppGridPoint) (m : ℕ) (s t : toppGridPoint) : Prop :=\n  0 < m ∧ p 0 = s ∧ p m = t ∧\n  (∀ i : ℕ, i < m → toppStep (p i) (p (i + 1))) ∧\n  (∀ i j : ℕ, i < j → j ≤ m → p i ≠ p j) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "maps each edge to a lattice path between\nthe endpoints",
+      "id": "vertex",
+      "lean_fragment": "(∀ u v w i, u < v → adj u v → i ≤ len u v →\n        path u v i = pos w → w = u ∨ w = v) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "these paths can only intersect at common endpoints",
+      "id": "intersection",
+      "lean_fragment": "(∀ u v x y i j, u < v → adj u v → x < y → adj x y →\n        (u ≠ x ∨ v ≠ y) → i ≤ len u v → j ≤ len x y →\n        path u v i = path x y j →\n        ∃ w, (w = u ∨ w = v) ∧ (w = x ∨ w = y) ∧ path u v i = pos w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "orthogonal line segments",
+      "id": "turn",
+      "lean_fragment": "def toppBend (p : ℕ → toppGridPoint) (i : ℕ) : Prop :=\n  ∃ a : Fin 3, p i a ≠ p (i + 1) a ∧ p (i + 1) a = p (i + 2) a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each path must have at most two bends",
+      "id": "bends",
+      "lean_fragment": "(∀ i j k : ℕ, i < j → j < k → k + 2 ≤ m →\n    ¬ (toppBend p i ∧ toppBend p j ∧ toppBend p k))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7a466c0e38905fbcc03d05a4772ce2a03c65dcd2",
+  "reading": {
+    "en": {
+      "contribution": "The proposed target fixes the allowable contact between paths and counts direction changes separately on each edge. This isolates the all-edges guarantee at degree six.",
+      "credit": "David R. Wood posed this question at CCCG in 2002. The Open Problems Project traces it tentatively to Eades, Symvonis and Whitesides in 2000. The entry was recorded by Erik Demaine and later updated by R. Pinho.",
+      "motivation": "Six grid directions are available at every lattice point. Can one route all edges simultaneously with only two turns per edge when all six directions may be needed?",
+      "statement": "Does every finite simple undirected graph of maximum degree at most six admit a drawing on the three-dimensional cubic lattice in which every edge has at most two bends, paths meet only at common endpoints, and no edge passes through another vertex?",
+      "title": "Drawing graphs of maximum degree six in space with two bends per edge"
+    },
+    "zh": {
+      "contribution": "命题明确规定了两条路径可以相交的位置，逐边计算转弯次数。这样即可单独核对最大度为六时所有边能否同时达到要求。",
+      "credit": "David R. Wood 在 2002 年 CCCG 会议上提出此问。The Open Problems Project 将其可能的来源追溯到 Eades、Symvonis 和 Whitesides 于 2000 年的工作。Erik Demaine 记录了本条，R. Pinho 后来修订。",
+      "motivation": "每个立方格点都有六个出发方向。当六个方向都可能用上时，怎样给全图的边安排路线，使每条边都至多拐两次弯？",
+      "statement": "对每个最大度至多为六的有限无向简单图，能否在三维立方格上绘制它，使每条边至多转弯两次，不同边只能在公共端点相交，且边的内部不经过任何顶点？",
+      "title": "最大度为六的图能否在三维立方格上每条边至多转弯两次"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-141335-C976-TwoBendsPerEdgeForOrthogonalGridDrawingsInThreeDimensions",
+  "review_scope": {
+    "boundary_cases": "No edge is required in the empty graph or for isolated vertices. On one edge the path can have one, two or three straight pieces of positive length. A single unit step has no bend. Opposite grid directions at one vertex are permitted. Intersections at a common vertex are allowed, but shared initial segments and visits to other vertices, including isolated ones, are excluded. Isolates can always be moved to unused points outside the finite drawing.",
+    "correspondence": {
+      "conclusion": "All routes use one injective vertex placement. Distinct edge routes intersect only at a vertex incident to both edges and avoid unrelated vertices. Three distinct bend positions on any route are forbidden.",
+      "correspondence": "Subdivide each lattice segment into unit steps. Conversely, merge maximal runs of steps on the same axis. No reversal is possible, so there are at most three straight segments. Two unit grid segments on different axes can meet only at integer coordinates. Parallel ones can intersect only at an endpoint or along a coincident unit segment. Testing common grid points therefore detects every intersection, including overlaps. The edge order does not change the number of bends.",
+      "definitions": "Each grid point is an integer triple. A step changes exactly one coordinate by one unit. A bend after a step occurs if the next step uses a different axis. An immediate reversal would repeat a grid point and is forbidden by the path condition.",
+      "hypotheses": "Finite graphs have been relabeled without changing adjacency. One orientation, from smaller to larger label, represents each undirected edge. Only indices from zero through its chosen positive length are used.",
+      "reviewer": "site-review-j5c-3Ms3LnhUizH9CopjA2LS1L2iq_WpXxPo7twv_Qw",
+      "scope": "One question is posed. The partial bounds and examples cited as background cover lower degrees, special graphs, other bend budgets or averages. The planar discussion permits a different crossing convention and cites prior results. None adds a new open question in this entry.",
+      "source_statement": "The entry asks for a three-dimensional orthogonal point drawing of each simple graph of maximum degree at most six with a worst-case bound of two bends on every edge."
+    },
+    "dependencies": "Integer arithmetic, finite vertex labels, and the unit grid in three coordinates. No result on graph drawing is assumed.",
+    "domains": "The vertices are the first n natural numbers for arbitrary finite n. An adjacency predicate is symmetric and irreflexive. Every vertex has at most six neighbors precisely when they can be assigned distinct slots among six. Assignments off the neighborhood may be arbitrary.",
+    "nonvacuity": "A star with six leaves can put its center at the origin and its leaves at the six signed coordinate unit vectors. The six incident edges then use every direction, with no bends.",
+    "preparer": "site-publication-7a466c0e38905fbcc03d05a4772ce2a03c65dcd2",
+    "reviewer": "site-review-j5c-3Ms3LnhUizH9CopjA2LS1L2iq_WpXxPo7twv_Qw",
+    "source_sha256": "05f55626f164ffeb605209e135effbecc333251f5d8b6447f7152ed41a4ab274",
+    "target_digest": "9851fcb25207fa8ffffa5225104bbef32f8a79ad15c90fa830578434fee4bcdd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David R. Wood"
+    ],
+    "locator": "Problem 46, Statement and Status/Conjectures",
+    "path": "README.md",
+    "prior_credit": "David R. Wood posed this question at CCCG in 2002. The Open Problems Project traces it tentatively to Eades, Symvonis and Whitesides in 2000. The entry was recorded by Erik Demaine and later updated by R. Pinho.",
+    "revision": "7a466c0e38905fbcc03d05a4772ce2a03c65dcd2",
+    "sha256": "05f55626f164ffeb605209e135effbecc333251f5d8b6447f7152ed41a4ab274"
+  },
+  "source_digest": "05f55626f164ffeb605209e135effbecc333251f5d8b6447f7152ed41a4ab274",
+  "sources": {
+    "README.md": {
+      "sha256": "05f55626f164ffeb605209e135effbecc333251f5d8b6447f7152ed41a4ab274"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Int.Basic\n\ndef toppGridPoint := Fin 3 → ℤ\n\ndef toppStep (p q : toppGridPoint) : Prop :=\n  ∃ a : Fin 3, (p a + 1 = q a ∨ q a + 1 = p a) ∧\n    ∀ b : Fin 3, b ≠ a → p b = q b\n\ndef toppBend (p : ℕ → toppGridPoint) (i : ℕ) : Prop :=\n  ∃ a : Fin 3, p i a ≠ p (i + 1) a ∧ p (i + 1) a = p (i + 2) a\n\ndef toppRoute (p : ℕ → toppGridPoint) (m : ℕ) (s t : toppGridPoint) : Prop :=\n  0 < m ∧ p 0 = s ∧ p m = t ∧\n  (∀ i : ℕ, i < m → toppStep (p i) (p (i + 1))) ∧\n  (∀ i j : ℕ, i < j → j ≤ m → p i ≠ p j) ∧\n  (∀ i j k : ℕ, i < j → j < k → k + 2 ≤ m →\n    ¬ (toppBend p i ∧ toppBend p j ∧ toppBend p k))\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (adj : Fin n → Fin n → Prop),\n    (∀ u, ¬ adj u u) →\n    (∀ u v, adj u v → adj v u) →\n    (∀ u, ∃ slot : Fin n → Fin 6,\n      ∀ v w, adj u v → adj u w → slot v = slot w → v = w) →\n    ∃ (pos : Fin n → toppGridPoint) (len : Fin n → Fin n → ℕ)\n      (path : Fin n → Fin n → ℕ → toppGridPoint),\n      (∀ u v, pos u = pos v → u = v) ∧\n      (∀ u v, u < v → adj u v →\n        toppRoute (path u v) (len u v) (pos u) (pos v)) ∧\n      (∀ u v w i, u < v → adj u v → i ≤ len u v →\n        path u v i = pos w → w = u ∨ w = v) ∧\n      (∀ u v x y i j, u < v → adj u v → x < y → adj x y →\n        (u ≠ x ∨ v ≠ y) → i ≤ len u v → j ≤ len x y →\n        path u v i = path x y j →\n        ∃ w, (w = u ∨ w = v) ∧ (w = x ∨ w = y) ∧ path u v i = pos w)\n",
+    "state": "preparing",
+    "target_digest": "9851fcb25207fa8ffffa5225104bbef32f8a79ad15c90fa830578434fee4bcdd"
+  },
+  "target_id": "proposition"
+}

@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "9851fcb25207fa8ffffa5225104bbef32f8a79ad15c90fa830578434fee4bcdd",
-      "source": {
-        "revision": "7a466c0e38905fbcc03d05a4772ce2a03c65dcd2",
-        "path": "README.md",
-        "sha256": "05f55626f164ffeb605209e135effbecc333251f5d8b6447f7152ed41a4ab274",
-        "authors": [
-          "David R. Wood"
-        ],
-        "locator": "Problem 46, Statement and Status/Conjectures",
-        "prior_credit": "David R. Wood posed this question at CCCG in 2002. The Open Problems Project traces it tentatively to Eades, Symvonis and Whitesides in 2000. The entry was recorded by Erik Demaine and later updated by R. Pinho."
-      },
       "reading": {
         "en": {
           "statement": "Does every finite simple undirected graph of maximum degree at most six admit a drawing on the three-dimensional cubic lattice in which every edge has at most two bends, paths meet only at common endpoints, and no edge passes through another vertex?",
@@ -35,7 +23,43 @@
           "title": "最大度为六的图能否在三维立方格上每条边至多转弯两次",
           "value": "命题明确规定了两条路径可以相交的位置，逐边计算转弯次数。这样即可单独核对最大度为六时所有边能否同时达到要求。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "No edge is required in the empty graph or for isolated vertices. On one edge the path can have one, two or three straight pieces of positive length. A single unit step has no bend. Opposite grid directions at one vertex are permitted. Intersections at a common vertex are allowed, but shared initial segments and visits to other vertices, including isolated ones, are excluded. Isolates can always be moved to unused points outside the finite drawing.",
+        "correspondence": {
+          "conclusion": "All routes use one injective vertex placement. Distinct edge routes intersect only at a vertex incident to both edges and avoid unrelated vertices. Three distinct bend positions on any route are forbidden.",
+          "correspondence": "Subdivide each lattice segment into unit steps. Conversely, merge maximal runs of steps on the same axis. No reversal is possible, so there are at most three straight segments. Two unit grid segments on different axes can meet only at integer coordinates. Parallel ones can intersect only at an endpoint or along a coincident unit segment. Testing common grid points therefore detects every intersection, including overlaps. The edge order does not change the number of bends.",
+          "definitions": "Each grid point is an integer triple. A step changes exactly one coordinate by one unit. A bend after a step occurs if the next step uses a different axis. An immediate reversal would repeat a grid point and is forbidden by the path condition.",
+          "hypotheses": "Finite graphs have been relabeled without changing adjacency. One orientation, from smaller to larger label, represents each undirected edge. Only indices from zero through its chosen positive length are used.",
+          "reviewer": "site-review-j5c-3Ms3LnhUizH9CopjA2LS1L2iq_WpXxPo7twv_Qw",
+          "scope": "One question is posed. The partial bounds and examples cited as background cover lower degrees, special graphs, other bend budgets or averages. The planar discussion permits a different crossing convention and cites prior results. None adds a new open question in this entry.",
+          "source_statement": "The entry asks for a three-dimensional orthogonal point drawing of each simple graph of maximum degree at most six with a worst-case bound of two bends on every edge."
+        },
+        "dependencies": "Integer arithmetic, finite vertex labels, and the unit grid in three coordinates. No result on graph drawing is assumed.",
+        "domains": "The vertices are the first n natural numbers for arbitrary finite n. An adjacency predicate is symmetric and irreflexive. Every vertex has at most six neighbors precisely when they can be assigned distinct slots among six. Assignments off the neighborhood may be arbitrary.",
+        "evidence": {
+          "audit_sha256": "c3ad8095feaa31bcfa5efdd759b8a591299b761d4aa6aaec5ab36ae03857dc6a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0511faeda3b8f53c3e8f21f97dd013a7f6bd8b5bf2e684670232425f8c9e3278"
+        },
+        "nonvacuity": "A star with six leaves can put its center at the origin and its leaves at the six signed coordinate unit vectors. The six incident edges then use every direction, with no bends.",
+        "preparer": "site-publication-7a466c0e38905fbcc03d05a4772ce2a03c65dcd2",
+        "reviewer": "site-review-j5c-3Ms3LnhUizH9CopjA2LS1L2iq_WpXxPo7twv_Qw",
+        "source_sha256": "05f55626f164ffeb605209e135effbecc333251f5d8b6447f7152ed41a4ab274",
+        "target_digest": "9851fcb25207fa8ffffa5225104bbef32f8a79ad15c90fa830578434fee4bcdd"
+      },
+      "source": {
+        "authors": [
+          "David R. Wood"
+        ],
+        "locator": "Problem 46, Statement and Status/Conjectures",
+        "path": "README.md",
+        "prior_credit": "David R. Wood posed this question at CCCG in 2002. The Open Problems Project traces it tentatively to Eades, Symvonis and Whitesides in 2000. The entry was recorded by Erik Demaine and later updated by R. Pinho.",
+        "revision": "7a466c0e38905fbcc03d05a4772ce2a03c65dcd2",
+        "sha256": "05f55626f164ffeb605209e135effbecc333251f5d8b6447f7152ed41a4ab274"
+      },
+      "state": "ready",
+      "target_digest": "9851fcb25207fa8ffffa5225104bbef32f8a79ad15c90fa830578434fee4bcdd"
     }
   }
 }
