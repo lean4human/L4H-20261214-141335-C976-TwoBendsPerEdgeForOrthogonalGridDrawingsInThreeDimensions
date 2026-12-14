@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-141335-C976-TwoBendsPerEdgeForOrthogonalGridDrawingsInThreeDimensions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "9851fcb25207fa8ffffa5225104bbef32f8a79ad15c90fa830578434fee4bcdd",
+      "source": {
+        "revision": "7a466c0e38905fbcc03d05a4772ce2a03c65dcd2",
+        "path": "README.md",
+        "sha256": "05f55626f164ffeb605209e135effbecc333251f5d8b6447f7152ed41a4ab274",
+        "authors": [
+          "David R. Wood"
+        ],
+        "locator": "Problem 46, Statement and Status/Conjectures",
+        "prior_credit": "David R. Wood posed this question at CCCG in 2002. The Open Problems Project traces it tentatively to Eades, Symvonis and Whitesides in 2000. The entry was recorded by Erik Demaine and later updated by R. Pinho."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does every finite simple undirected graph of maximum degree at most six admit a drawing on the three-dimensional cubic lattice in which every edge has at most two bends, paths meet only at common endpoints, and no edge passes through another vertex?",
+          "title": "Drawing graphs of maximum degree six in space with two bends per edge",
+          "value": "The proposed target fixes the allowable contact between paths and counts direction changes separately on each edge. This isolates the all-edges guarantee at degree six."
+        },
+        "zh": {
+          "statement": "对每个最大度至多为六的有限无向简单图，能否在三维立方格上绘制它，使每条边至多转弯两次，不同边只能在公共端点相交，且边的内部不经过任何顶点？",
+          "title": "最大度为六的图能否在三维立方格上每条边至多转弯两次",
+          "value": "命题明确规定了两条路径可以相交的位置，逐边计算转弯次数。这样即可单独核对最大度为六时所有边能否同时达到要求。"
+        }
+      }
+    }
+  }
 }
